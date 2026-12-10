@@ -28,11 +28,27 @@ const save=()=>A.save(KEY,S);
 const opts=i=>{const[,ok,bad]=Q[i],all=[ok,...bad];return S.order[i].map(k=>all[k])};
 A.enter.reset=()=>{try{localStorage.removeItem(KEY)}catch(_){}S=fresh();ensureOrder();renderAll()};
 
+// carrusel horizontal: inicio, cuestionario, resultado
+const rail=()=>$('qrail');
+function go(id,smooth=true){const p=$(id);if(!p||p.hidden)return;requestAnimationFrame(()=>rail().scrollTo({left:p.offsetLeft,behavior:smooth&&!A.rm()?'smooth':'auto'}))}
+function dots(){
+  const ps=A.$$('#qrail > section').filter(p=>!p.hidden),r=rail(),k=Math.round(r.scrollLeft/(r.clientWidth||1));
+  $('qdots').innerHTML=ps.length>1?ps.map((_,i)=>`<i class="${i===k?'on':''}"></i>`).join(''):'';
+}
+$('qrail').addEventListener('scroll',()=>{cancelAnimationFrame(dots.f);dots.f=requestAnimationFrame(dots)},{passive:true});
+// en computador: arrastrar con el mouse como en el teléfono
+{let x0=0,l0=0,on=false,moved=false;const r=$('qrail');
+ r.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('button,input,a,label'))return;on=true;moved=false;x0=e.clientX;l0=r.scrollLeft;r.style.scrollSnapType='none'});
+ addEventListener('pointermove',e=>{if(!on)return;const d=e.clientX-x0;if(Math.abs(d)>4)moved=true;r.scrollLeft=l0-d});
+ addEventListener('pointerup',e=>{if(!on)return;on=false;const d=e.clientX-x0,w=r.clientWidth,k=Math.round(l0/w)+(d<-60?1:d>60?-1:0),ps=A.$$('#qrail > section').filter(p=>!p.hidden),t=ps[Math.max(0,Math.min(ps.length-1,k))];
+   r.scrollTo({left:t.offsetLeft,behavior:'smooth'});setTimeout(()=>r.style.scrollSnapType='',450)});
+}
+
 // inicio
 function renderInicio(){
   const on=!!S.name;
   $('form').hidden=on;$('hi').hidden=!on;
-  if(on)$('hi').innerHTML=`Hola, ${esc(S.name)}.<small>${S.done?'Ya terminaste.':'Sigue bajando para responder.'}</small>`;
+  if(on)$('hi').innerHTML=`Hola, ${esc(S.name)}.<small>${S.done?'Ya terminaste.':'Desliza a la izquierda para responder.'}</small>`;
 }
 $('form').addEventListener('submit',e=>{
   e.preventDefault();
@@ -61,7 +77,8 @@ function showJuego(scroll){
   $('q').hidden=!quiz;$('qfoot').hidden=!quiz;$('wait').hidden=quiz;$('bolaQ').hidden=fin;
   if(quiz)renderQ();
   A.paint(j);
-  if(scroll)j.scrollIntoView({behavior:'smooth'});
+  if(scroll)go('juego');
+  dots();
 }
 $('q').addEventListener('click',e=>{
   const b=e.target.closest('.opt');if(!b||S.rev!=null)return;
@@ -72,7 +89,7 @@ $('q').addEventListener('click',e=>{
   $('nx').disabled=false;A.pop($('nx'));
 });
 function move(k){
-  const top=()=>$('juego').scrollIntoView({behavior:'smooth'});
+  const top=()=>$('juego').scrollTo({top:0,behavior:'smooth'});
   if(S.rev!=null){
     if(k>0&&S.rev===N-1){S.rev=null;save();A.slide($('juego').firstElementChild,1,()=>showJuego(false));top();return}
     S.rev=Math.max(0,Math.min(N-1,S.rev+k));save();A.slide($('q'),k,renderQ);top();return;
@@ -87,7 +104,7 @@ function move(k){
 $('q').insertAdjacentHTML('afterend','<div class="foot" id="qfoot"><button class="bk" id="bk">Anterior</button><button class="nx" id="nx" data-burst>Siguiente</button></div>');
 $('bk').addEventListener('click',()=>move(-1));
 $('nx').addEventListener('click',()=>move(1));
-$('rv').addEventListener('click',()=>{S.rev=0;save();A.slide($('juego').firstElementChild,1,()=>showJuego(false));$('juego').scrollIntoView({behavior:'smooth'})});
+$('rv').addEventListener('click',()=>{S.rev=0;save();A.slide($('juego').firstElementChild,1,()=>showJuego(false));$('juego').scrollTo({top:0,behavior:'smooth'})});
 
 // resultado
 const TREE='<svg class="k" viewBox="0 0 24 30" role="img" aria-label="Acierto"><rect x="10" y="22" width="4" height="7" rx="2" fill="#1E1E1C"/><polygon points="12,4 4,13 20,13" fill="#22D3B8" stroke="#22D3B8" stroke-width="3" stroke-linejoin="round"/><polygon points="12,9 2,21 22,21" fill="#22D3B8" stroke="#22D3B8" stroke-width="3" stroke-linejoin="round"/><circle cx="12" cy="3.2" r="2.8" fill="#FFD60A"/><circle cx="9" cy="17" r="1.4" fill="#FF3B2F"/><circle cx="15" cy="12.5" r="1.3" fill="#1F6BFF"/></svg>';
@@ -101,7 +118,7 @@ function renderRes(animate){
     <p class="msg">${esc(S.name)}, ${msg}</p></div></div>
    <ul class="list">${Q.map(([q,c],i)=>{const a=S.ans[i],y=a===c;
      return `<li data-y="${y}">${y?TREE:BOLT}<div><q>${esc(q)}</q><small>${y?`Dijiste <b>${esc(a)}</b>`:`Dijiste ${esc(a??'nada')} · era <b>${esc(c)}</b>`}</small></div></li>`}).join('')}</ul>`;
-  A.words(R);R.hidden=false;
+  A.words(R);R.hidden=false;dots();
   if(!animate)return;
   setTimeout(()=>{
     A.countUp($('sc'),ok,1200);
@@ -116,7 +133,7 @@ function renderRes(animate){
 function reveal(){
   A.flash();A.confetti(90);A.buzz([40,60,40,60,140]);
   S.shown=true;save();renderRes(true);
-  setTimeout(()=>$('resultado').scrollIntoView({behavior:'smooth'}),250);
+  setTimeout(()=>go('resultado'),250);
 }
 // la D: solo responde cuando ya terminó, y no da ninguna señal antes
 A.holdable($('hold'),{ms:3000,ok:()=>S.done,done:reveal});
@@ -128,5 +145,5 @@ function renderAll(){
   if(S.shown)renderRes(false);
 }
 renderAll();
-A.enter.quiz=v=>{A.paint(v)};
+A.enter.quiz=v=>{A.paint(v);go(S.shown?'resultado':S.name&&!S.done?'juego':'inicio',false);setTimeout(dots,50)};
 }
