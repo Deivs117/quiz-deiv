@@ -183,6 +183,20 @@ button:disabled{opacity:.4;cursor:default}
 .facts b{display:block;font-size:24px;line-height:1.15}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 
+/* ===== yo nunca nunca y otros mazos ===== */
+.c-nunca{background:var(--tq);color:var(--ink)}.c-nunca .go2{background:var(--ink);color:var(--tq)}
+#v-nunca section{background:var(--tq)}
+#v-nunca .ghead p{color:rgba(30,30,28,.75)}
+.stack{position:relative;flex:1;min-height:300px;margin:22px 0 12px;display:grid}
+.ghost,.dcard{grid-area:1/1;border-radius:32px}
+.ghost.g1{background:var(--ink);transform:rotate(-4deg) translate(-6px,8px)}
+.ghost.g2{background:var(--yel);transform:rotate(3deg) translate(6px,4px)}
+.dcard{position:relative;display:flex;flex-direction:column;justify-content:center;padding:28px 24px;box-shadow:0 18px 40px -18px rgba(0,0,0,.45);touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;transition:transform .45s var(--spring),background-color .3s}
+.dcard:active{cursor:grabbing}
+.dpre{opacity:.75;font-size:14px}
+.dtxt{font-size:clamp(28px,8.5vw,36px);line-height:1.1;font-weight:800;margin-top:10px;text-wrap:balance}
+.dinfo{display:flex;justify-content:space-between;opacity:.75}
+
 /* ===== quién soy ===== */
 #v-quien section{background:var(--yel)}
 #v-quien section.dark{background:var(--ink);color:var(--paper)}

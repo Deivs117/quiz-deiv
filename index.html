@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FBFBFB">
 <title>Juegos del cumple de Deiv</title>
-<meta name="claude:search" content="Sala de minijuegos para el teléfono en un cumpleaños: un quiz de 14 preguntas sobre Deiv, el juego del impostor pasando un teléfono y quién soy con personajes colombianos. Usa letras dibujadas a mano, formas de bola y palo, colores vivos y muchas animaciones al tocar. Parecido a un juego de fiesta o party game.">
+<meta name="claude:search" content="Sala de minijuegos para el teléfono en un cumpleaños: un quiz de 14 preguntas sobre Deiv, el juego del impostor pasando un teléfono y quién soy con personajes colombianos y yo nunca nunca. Usa letras dibujadas a mano, formas de bola y palo, colores vivos y muchas animaciones al tocar. Parecido a un juego de fiesta o party game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
@@ -43,6 +43,13 @@
         <div class="w" data-w="quien soy?"></div>
         <p>Ponte el teléfono en la frente y adivina quién eres.</p>
         <span class="mono">un teléfono por persona</span>
+        <span class="go2"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a class="card c-nunca tap" href="#nunca" data-burst>
+        <canvas class="st fl" data-shape="palo" data-c="#1F6BFF" style="width:170px;height:56px;right:-40px;top:20px"></canvas>
+        <div class="w" data-w="yo nunca nunca"></div>
+        <p>Quien lo haya hecho, toma. Tranqui o picante.</p>
+        <span class="mono">un teléfono en el centro</span>
         <span class="go2"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a>
     </nav>
@@ -147,6 +154,24 @@
 </section>
 </div>
 
+<!-- ===== yo nunca nunca ===== -->
+<div class="view" id="v-nunca" hidden>
+<a class="back tap" href="#" aria-label="Volver al menú"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<section>
+  <div class="col">
+    <div class="sh fl" style="width:60px;height:60px;background:var(--yel);right:-20px;top:18px"></div>
+    <div class="ghead"><div class="w" data-w="yo nunca nunca"></div><p>Quien lo haya hecho, toma.</p></div>
+    <div class="seg dseg"></div>
+    <div class="stack">
+      <div class="ghost g1"></div><div class="ghost g2"></div>
+      <div class="dcard"><span class="mono dpre"></span><div class="dtxt"></div></div>
+    </div>
+    <div class="dinfo mono"><span class="dnum"></span><span>desliza la carta</span></div>
+    <div class="gfoot"><button class="btn b-ink wide dnext" data-burst="12">Otra</button></div>
+  </div>
+</section>
+</div>
+
 <!-- ===== quién soy ===== -->
 <div class="view" id="v-quien" hidden>
 <a class="back tap" href="#" aria-label="Volver al menú"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -190,6 +215,8 @@
 <script src="js/quiz.js"></script>
 <script src="js/impostor.js"></script>
 <script src="js/quien.js"></script>
+<script src="js/cartas.js"></script>
+<script src="js/nunca.js"></script>
 <script>App.start()</script>
 </body>
 </html>

@@ -116,7 +116,7 @@ document.addEventListener('pointerdown',e=>{
 },{passive:true});
 
 // vistas: #quiz, #impostor, #quien; sin nada, el menú
-const ROUTES=['menu','quiz','impostor','quien'];let cur=null;
+const ROUTES=['menu','quiz','impostor','quien','nunca'];let cur=null;
 function route(){
   let r=location.hash.slice(1);
   if(r==='reiniciar'){App.enter.reset?.();history.replaceState(null,'','#quiz');r='quiz'}
