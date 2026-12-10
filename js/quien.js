@@ -2,16 +2,9 @@
 // jugadores y un número distinto por persona reparten personajes sin repetirse.
 {
 const A=window.App,esc=A.esc,V=document.getElementById('v-quien'),$=s=>V.querySelector(s);
-// Lista inicial de personajes. Cámbiala por la tuya.
+// Personajes de Deiv.
 const CHARS=[
- "La señora del tinto en termo","El taxista que sabe de política","El vendedor de minutos","La tía que pregunta por el novio",
- "El costeño que dice ajá","El rolo que siempre tiene frío","El paisa que todo lo vende","El celador del conjunto",
- "El que se cuela en Transmilenio","La abuela de los remedios caseros","El hincha que llora en cada partido","El de la chiva rumbera",
- "La vecina chismosa","El mecánico que dice que es el carburador","El profe que deja tarea el viernes","El influencer de pueblo",
- "El vendedor de aguacates del semáforo","La señora de las empanadas","El tío de los chistes malos","El que baila salsa choque",
- "El que siempre llega tarde","La mamá que dice: en la casa hablamos","El primo que pide prestado","El que vende rifas",
- "El busero con vallenato a todo volumen","El que no suelta el micrófono en el karaoke","El estudiante en semana de parciales","El de la tienda que fía",
- "El ciclista de domingo","La reina del reinado del pueblo","El guía turístico de Cartagena","El cafetero con su mula"
+ "Petroski","Uribe","Trump","Ryan","Westcol","Juanes","Andrés Cepeda","Obama"
 ];
 const KEY='deiv-quien-v1';
 const st=Object.assign({code:'',total:6,num:1,round:1},A.load(KEY,{}));
