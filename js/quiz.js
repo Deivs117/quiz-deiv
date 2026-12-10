@@ -119,7 +119,7 @@ function reveal(){
   setTimeout(()=>$('resultado').scrollIntoView({behavior:'smooth'}),250);
 }
 // la D: solo responde cuando ya terminó, y no da ninguna señal antes
-A.holdable($('hold'),{ms:5000,ok:()=>S.done,done:reveal});
+A.holdable($('hold'),{ms:3000,ok:()=>S.done,done:reveal});
 
 function renderAll(){
   renderInicio();
