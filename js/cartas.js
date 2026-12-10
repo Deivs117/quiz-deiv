@@ -22,7 +22,7 @@ A.deckGame=({id,decks,pre,colors,count=false})=>{
   // cuenta regresiva: 3, 2, 1 y a señalar
   function countdown(){
     phase='count';btn.disabled=true;cd.hidden=false;card.classList.add('counting');
-    const show=(t,big)=>{cd.textContent=t;cd.classList.toggle('go',!big);A.buzz(big?30:[60,40,120]);
+    const show=(t,big)=>{cd.textContent=t;cd.classList.toggle('say',!big);A.buzz(big?30:[60,40,120]);
       if(!A.rm())cd.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1.15)',opacity:1},{transform:'scale(1)'}],{duration:420,easing:'ease-out'})};
     show(3,true);
     timers.push(setTimeout(()=>show(2,true),900),setTimeout(()=>show(1,true),1800),setTimeout(()=>{

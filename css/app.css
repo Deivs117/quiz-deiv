@@ -181,8 +181,8 @@ button:disabled{opacity:.4;cursor:default}
 .dots3 i:nth-child(2){animation-delay:-.5s}.dots3 i:nth-child(3){animation-delay:-1s}
 .timer{font:700 56px/1 "JetBrains Mono",monospace;margin:18px 0 0;font-variant-numeric:tabular-nums}
 .holdbtn{position:relative;width:100%;min-height:64px;border-radius:999px;border:0;background:var(--ink);color:var(--paper);font:800 18px Manrope,sans-serif;overflow:hidden;isolation:isolate;touch-action:none}
-.holdbtn::before{content:"";position:absolute;inset:0;background:var(--yel);transform-origin:left;transform:scaleX(var(--p,0));z-index:-1}
-.holdbtn.holding{color:var(--ink);animation:tremble 90ms linear infinite}
+.holdbtn::before{content:"";position:absolute;inset:0;background:var(--blue);transform-origin:left;transform:scaleX(var(--p,0));z-index:-1}
+.holdbtn.holding{animation:tremble 90ms linear infinite}
 .res .nm{color:var(--ink)}
 .facts{display:grid;gap:10px;margin:22px 0 0}
 .facts div{background:var(--paper);color:var(--ink);border-radius:24px;padding:14px 18px}
@@ -208,7 +208,7 @@ button:disabled{opacity:.4;cursor:default}
 #v-probable .ghead p{color:#b4b4ad}
 #v-probable .ghost.g1{background:var(--blue)}
 .dcd{position:absolute;inset:0;border-radius:32px;display:grid;place-items:center;background:inherit;font:800 clamp(110px,36vw,150px)/1 Manrope,sans-serif;text-align:center}
-.dcd.go{font-size:clamp(40px,13vw,56px)}
+.dcd.say{font-size:clamp(40px,13vw,56px)}
 .counting{touch-action:none}
 
 /* ===== quién soy ===== */
