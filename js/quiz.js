@@ -16,7 +16,10 @@ const Q=[
  ["¿Cuál es mi cerveza favorita?","3 Cordilleras Negra",["3 Cordilleras Rosé","Club Colombia Negra","Yo no tomo"]],
  ["¿De dónde viene el nombre de mi perro, Cisco?","Flash",["Los Vengadores","Tecnología","Internet"]],
  ["¿Qué profesor me hizo llorar más?","Jimmy",["Julián","Martincho","Hp Ferney"]],
- ["¿Dónde canté en público por primera vez?","Técnica Vocal",["Coro","Banda del colegio","Una fiesta"]]
+ ["¿Dónde canté en público por primera vez?","Técnica Vocal",["Coro","Banda del colegio","Una fiesta"]],
+ ["¿Qué disfraz tuve en Halloween el año pasado?","Timmy Turner",["Fight Club","Scooby","Hombre Sombra"]],
+ ["¿Qué comida no me gusta?","Atún",["Aguacate","Batata","Zapallo"]],
+ ["¿Cómo se llama mi primer proyecto propio?","Tren con alas",["Araña","Alcancía Inteligente","Sally"]]
 ];
 const N=Q.length,KEY='quiz-deiv-v1';
 const fresh=()=>({name:'',i:0,ans:Array(N).fill(null),order:null,done:false,shown:false});

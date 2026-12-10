@@ -5,7 +5,8 @@ const A=window.App,esc=A.esc,V=document.getElementById('v-quien'),$=s=>V.querySe
 // Personajes de Deiv.
 const CHARS=[
  "Petroski","Uribe","Trump","Ryan","Westcol","Juanes","Andrés Cepeda","Obama",
- "Maduro","Maluma","Aida Victoria","Luis Díaz","Elon Musk","Don Armando"
+ "Maduro","Maluma","Aida Victoria","Luis Díaz","Elon Musk","Don Armando",
+ "Jeffrey Epstein","Adolf Hitler","Caitlyn Jenner","Falcao","El Tigre","Kanye West"
 ];
 const KEY='deiv-quien-v1';
 const st=Object.assign({code:'',total:6,num:1,round:1},A.load(KEY,{}));
