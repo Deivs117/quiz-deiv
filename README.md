@@ -1,22 +1,23 @@
-# Que tanto me conoces
+# Juegos del cumple de Deiv
 
-Cuestionario de cumpleaños de Deiv para el teléfono. Página estática, sin servidor ni dependencias.
+Sala de minijuegos para el teléfono. Página estática, sin servidor ni dependencias. Se abre en el menú.
 
-## Cómo funciona
-1. Cada persona escribe su nombre y responde las 14 preguntas. Puede volver atrás mientras responde.
-2. Al terminar no se ve si acertó. Queda una pantalla de espera con un repaso de solo lectura.
-3. Cuando todos terminan, se revisan las preguntas juntos.
-4. Al mantener presionada la D de arriba durante 5 segundos aparece el puntaje: árbol para cada acierto y relámpago para cada fallo.
+## Juegos
+- **Que tanto me conoces** (`#quiz`): 14 preguntas. Se puede volver atrás mientras se responde; al terminar hay un repaso de solo lectura. El puntaje aparece al mantener presionada la D de arriba durante 5 segundos (árbol por acierto, relámpago por fallo). Las preguntas están en `js/quiz.js`.
+- **Impostor** (`#impostor`): un teléfono que pasa de mano en mano. Todos ven la palabra menos el impostor (uno o dos), que puede recibir una pista. Las palabras están en `js/impostor.js`.
+- **Quién soy** (`#quien`): cada quien en su teléfono. Todos ponen el mismo código y el mismo número de jugadores, y cada uno un número distinto; así los personajes no se repiten sin necesidad de servidor. Los personajes están en `js/quien.js`.
 
-Las respuestas se guardan solo en el teléfono de cada persona (`localStorage`). Para empezar de cero en un teléfono, abre la página con `#reiniciar` al final de la dirección.
+Todo se guarda solo en cada teléfono (`localStorage`). Para reiniciar el quiz en un teléfono, abre la página con `#reiniciar`.
 
 ## Archivos
 | Archivo | Qué es |
 |---|---|
-| `index.html` | La app: preguntas, estilos y lógica. Las preguntas están en la constante `Q`. |
-| `glyphs.js` | Letras del cuaderno y monograma D, generados desde `Identidad_Visual`. |
-| `propuesta.html` | Propuesta visual de las cuatro pantallas. |
-| `tools/build_glyphs.py` | Regenera `glyphs.js` si cambian las letras (espera `../Identidad_Visual`). |
+| `index.html` | Menú y vistas de los juegos. |
+| `css/app.css` | Estilos y animaciones. |
+| `js/core.js` | Letras, puntos, vibración, partículas, confeti y navegación. |
+| `js/quiz.js`, `js/impostor.js`, `js/quien.js` | Cada juego. |
+| `glyphs.js` | Letras del cuaderno y monograma D, generados desde `Identidad_Visual` con `tools/build_glyphs.py`. |
+| `propuesta.html` | Propuesta visual inicial. |
 
 ## Probar en local
 ```
