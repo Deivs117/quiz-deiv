@@ -197,6 +197,14 @@ button:disabled{opacity:.4;cursor:default}
 .dtxt{font-size:clamp(28px,8.5vw,36px);line-height:1.1;font-weight:800;margin-top:10px;text-wrap:balance}
 .dinfo{display:flex;justify-content:space-between;opacity:.75}
 
+.c-prob{background:var(--ink);color:var(--paper)}.c-prob .go2{background:var(--yel);color:var(--ink)}
+#v-probable section{background:var(--ink);color:var(--paper)}
+#v-probable .ghead p{color:#b4b4ad}
+#v-probable .ghost.g1{background:var(--blue)}
+.dcd{position:absolute;inset:0;border-radius:32px;display:grid;place-items:center;background:inherit;font:800 clamp(110px,36vw,150px)/1 Manrope,sans-serif;text-align:center}
+.dcd.go{font-size:clamp(40px,13vw,56px)}
+.counting{touch-action:none}
+
 /* ===== quién soy ===== */
 #v-quien section{background:var(--yel)}
 #v-quien section.dark{background:var(--ink);color:var(--paper)}

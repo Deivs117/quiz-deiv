@@ -7,6 +7,7 @@ Sala de minijuegos para el teléfono. Página estática, sin servidor ni depende
 - **Impostor** (`#impostor`): un teléfono que pasa de mano en mano. Todos ven la palabra menos el impostor (uno o dos), que puede recibir una pista. Las palabras están en `js/impostor.js`.
 - **Quién soy** (`#quien`): cada quien en su teléfono. Todos ponen el mismo código y el mismo número de jugadores, y cada uno un número distinto; así los personajes no se repiten sin necesidad de servidor. Los personajes están en `js/quien.js`.
 - **Yo nunca nunca** (`#nunca`): un teléfono en el centro. Mazos Tranqui y Picante; la carta se lanza con el dedo o con el botón Otra, y no se repite hasta acabar el mazo. Las frases están en `js/nunca.js`; la mecánica de cartas, en `js/cartas.js`.
+- **Quién es más probable** (`#probable`): un teléfono en el centro. Sale la carta, se toca Contar y a la cuenta de 3 todos señalan. Las frases están en `js/probable.js`.
 
 Todo se guarda solo en cada teléfono (`localStorage`). Para reiniciar el quiz en un teléfono, abre la página con `#reiniciar`.
 
