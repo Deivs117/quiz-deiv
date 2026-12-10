@@ -3,14 +3,16 @@
 const A=window.App,esc=A.esc,V=document.getElementById('v-impostor'),$=s=>V.querySelector(s);
 // [palabra, pista para el impostor]
 const WORDS={
- comida:[["Arepa","Maíz"],["Bandeja paisa","Plato grande"],["Empanada","Frito"],["Ajiaco","Sopa"],["Tamal","Hoja"],["Buñuelo","Diciembre"],["Natilla","Dulce"],["Sancocho","Olla"],["Lechona","Fiesta de pueblo"],["Obleas","Arequipe"],["Pandebono","Panadería"],["Changua","Desayuno"],["Mango biche","Ácido"],["Salpicón","Fruta"]],
- lugares:[["Cartagena","Murallas"],["Monserrate","Subida"],["Guatapé","Escaleras"],["Caño Cristales","Colores"],["San Andrés","Mar"],["Eje cafetero","Montañas"],["Desierto de la Tatacoa","Calor"],["Transmilenio","Rojo"],["Parque Tayrona","Playa"],["Salento","Palmas"],["Villa de Leyva","Plaza"],["Estadio","Gritos"]],
- fiesta:[["Aguardiente","Anís"],["Vallenato","Acordeón"],["Salsa","Cali"],["Piñata","Palo"],["Hora loca","Disfraces"],["Torta","Velas"],["Tejo","Mecha"],["Chiva rumbera","Bus"],["Karaoke","Micrófono"],["Regalo","Moño"],["Brindis","Copas"],["Serenata","Ventana"]],
- cosas:[["Ruana","Frío"],["Sombrero vueltiao","Cabeza"],["Mochila wayuu","Tejido"],["Chancla","Mamá"],["Tinto","Taza"],["Paraguas","Lluvia"],["Hamaca","Descanso"],["Moto","Casco"],["Telenovela","Noche"],["Guayabera","Camisa"],["Termo","Caliente"],["Lotería","Suerte"]]
+ fiesta:[["Aguardiente","Anís"],["Piñata","Palo"],["Torta","Velas"],["Regalo","Moño"],["Tejo","Mecha"]],
+ cosas:[["Ruana","Frío"],["Sombrero vueltiao","Cabeza"],["Mochila wayuu","Tejido"],["Chancla","Mamá"],["Tinto","Taza"],["Paraguas","Lluvia"],["Hamaca","Descanso"],["Moto","Casco"],["Telenovela","Noche"],["Guayabera","Camisa"],["Termo","Caliente"],["Lotería","Suerte"],
+  ["Control remoto","Sofá"],["Cepillo de dientes","Baño"],["Almohada","Cama"],["Espejo","Reflejo"],["Nevera","Cocina"],["Microondas","Calentar"],["Audífonos","Música"],["Cargador","Batería"],
+  ["Gafas de sol","Verano"],["Billetera","Bolsillo"],["Llaves","Puerta"],["Licuadora","Ruido"],["Escoba","Limpieza"],["Reloj","Tiempo"],["Vela","Luz"],["Maleta","Viaje"],
+  ["Tenis","Correr"],["Bicicleta","Pedales"],["Guitarra","Cuerdas"],["Balón","Patear"],["Peluche","Abrazo"],["Toalla","Ducha"],["Cobija","Calor"],["Tijeras","Cortar"]]
 };
-const CATS={todo:'Todo',comida:'Comida',lugares:'Lugares',fiesta:'Fiesta',cosas:'Cosas'};
+const CATS={todo:'Todo',fiesta:'Fiesta',cosas:'Cosas'};
 const KEY='deiv-impostor-v1';
 const st=Object.assign({players:[],imp:1,hint:true,cat:'todo'},A.load(KEY,{}));
+if(!CATS[st.cat])st.cat='todo';
 const save=()=>A.save(KEY,st);
 const used=new Set();let R=null,clock=0;
 
