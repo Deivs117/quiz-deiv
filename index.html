@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBFBFB">
+<title>Que tanto me conoces</title>
+<meta name="claude:search" content="Cuestionario de cumpleaños para el teléfono con 14 preguntas de opción múltiple sobre Deiv. Escribes tu nombre, respondes sin saber si acertaste y el resultado aparece después. Usa letras dibujadas a mano, formas de bola y palo y colores vivos. Parecido a un trivia o quiz de fiesta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: juguetón, grande, simple; cercano y directo, sin emojis
+   IDEA: la bolsa de formas de Deiv convertida en app: bola, palo y la D con puntos
+   PICTURE: la D con puntos arriba; cada etapa con un fondo vivo de la paleta
+   COLOUR and TYPE: Papel, Tinta, Azul, Amarillo, Turquesa, Rojo; letras del cuaderno, Manrope, JetBrains Mono
+   LAYOUT: una página larga: inicio arriba, debajo el cuestionario, que cambia a espera y a resultado */
+:root{--ink:#1E1E1C;--paper:#FBFBFB;--red:#FF3B2F;--blue:#1F6BFF;--yel:#FFD60A;--tq:#22D3B8;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
+.gw{display:block;width:auto;height:calc(var(--h) * var(--xh,40px));max-width:100%}
+.col{width:min(440px,100%);margin:0 auto;position:relative;isolation:isolate}
+section{min-height:100svh;padding:calc(env(safe-area-inset-top) + 24px) 22px calc(env(safe-area-inset-bottom) + 26px);display:flex;overflow:hidden}
+section{justify-content:center}
+section>.col{display:flex;flex-direction:column;flex:0 1 440px}
+.sh{position:absolute;border-radius:999px;z-index:-1}
+canvas.st{position:absolute;z-index:-1;pointer-events:none}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-user-select:none;user-select:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+[hidden]{display:none!important}
+
+/* inicio */
+#inicio{background:var(--paper)}
+#inicio .col{align-items:center;text-align:center}
+.hold{position:relative;width:176px;height:176px;flex:none;display:grid;place-items:center;border:0;background:none;padding:0;-webkit-touch-callout:none;touch-action:none}
+.hold canvas{width:128px;height:139px;pointer-events:none}
+.ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none}
+.ring circle{fill:none;stroke:var(--blue);stroke-width:7;stroke-linecap:round;stroke-dasharray:440;stroke-dashoffset:440}
+.tag{margin:0 0 16px;color:#5d5d58}
+.title{--xh:clamp(22px,7vw,28px);display:grid;gap:12px;justify-items:center}
+.deco{position:relative;width:100%;flex:1;min-height:90px;max-height:150px;margin-top:10px}
+.deco .sh{z-index:0}
+.field{width:100%;display:grid;gap:6px;text-align:left;margin:auto 0 12px}
+.field input{font:600 17px Manrope,sans-serif;min-height:54px;padding:0 20px;border-radius:999px;border:3px solid var(--ink);background:var(--paper);color:var(--ink)}
+.err{color:var(--red);min-height:20px;text-align:left;width:100%;margin:0 0 6px;font-weight:700;font-size:14px}
+.go{width:100%;min-height:62px;border:0;border-radius:999px;background:var(--blue);color:var(--paper);display:grid;place-items:center;--xh:22px}
+.hi{width:100%;text-align:left;font-weight:700;font-size:18px;margin:auto 0 0}
+.hi small{display:block;font-weight:500;color:#5d5d58;font-size:15px}
+
+/* pregunta */
+#juego{background:var(--blue);color:var(--paper)}
+#juego.fin{background:var(--ink)}
+.prog{display:flex;gap:4px;margin-bottom:10px}
+.prog i{flex:1;height:14px;border-radius:999px;background:rgba(251,251,251,.28)}
+.prog i.on{background:var(--paper)}.prog i.now{background:var(--yel)}
+#juego h2{font-size:clamp(24px,7vw,28px);line-height:1.12;font-weight:800;margin:16px 0 22px;text-wrap:balance}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;min-height:60px;padding:7px 18px 7px 8px;border-radius:999px;border:0;background:var(--paper);color:var(--ink);font:700 17px/1.2 Manrope,sans-serif;text-align:left}
+.opt .b{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:700 15px "JetBrains Mono",monospace}
+.opt[aria-pressed=true]{background:var(--yel)}
+.opt[aria-pressed=true] .b{background:var(--blue)}
+.foot{margin-top:auto;padding-top:24px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.nx,.bk{min-height:56px;padding:0 26px;border-radius:999px;border:0;font:800 17px Manrope,sans-serif}
+.nx{background:var(--ink);color:var(--paper)}
+.nx:disabled{opacity:.4;cursor:default}
+.bk{background:transparent;color:var(--paper);border:3px solid rgba(251,251,251,.6);padding:0 20px}
+.bk:disabled{visibility:hidden}
+
+/* espera */
+.wait{display:flex;flex-direction:column;flex:1}
+.wait .w{--xh:clamp(34px,11vw,44px);margin:auto 0 22px;color:var(--paper)}
+.wait p{font-size:20px;line-height:1.4;margin:0 0 12px;font-weight:700;max-width:24ch}
+.wait .mut{color:#b4b4ad;font-weight:500;font-size:17px}
+.rv{align-self:flex-start;margin-top:14px;min-height:56px;padding:0 26px;border-radius:999px;border:0;background:var(--paper);color:var(--ink);font:800 17px Manrope,sans-serif}
+.rev .opt{cursor:default}
+.rev .opt[aria-pressed=false]{background:transparent;color:var(--paper);box-shadow:inset 0 0 0 3px rgba(251,251,251,.35)}
+.rev .opt[aria-pressed=false] .b{background:rgba(251,251,251,.18)}
+#juego.fin .nx{background:var(--paper);color:var(--ink)}
+.up{display:flex;align-items:flex-end;gap:10px;margin-top:auto}
+.pal{width:18px;height:70px;border-radius:999px;background:var(--yel)}
+
+/* resultado */
+#resultado{background:var(--paper);padding:0;display:block;min-height:100svh}
+.top{background:var(--tq);padding:calc(env(safe-area-inset-top) + 30px) 22px 24px}
+.top .w{--xh:clamp(26px,8vw,32px)}
+.score{display:flex;align-items:baseline;gap:8px;margin-top:14px;font-weight:800}
+.score b{font-size:clamp(72px,24vw,96px);line-height:.9}
+.score span{font-size:28px}
+.msg{font-weight:700;font-size:18px;margin:10px 0 0}
+.list{list-style:none;margin:0 auto;padding:8px 22px calc(env(safe-area-inset-bottom) + 40px);display:grid;width:min(440px,100%)}
+.list li{display:grid;grid-template-columns:28px 1fr;gap:14px;padding:14px 0;border-bottom:2px solid #e4e4df}
+.k{width:28px;height:35px;display:block}
+.list q{display:block;font-weight:700;quotes:none;line-height:1.3}
+.list small{display:block;color:#5d5d58;font-size:15px;margin-top:3px}
+.list small b{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<section id="inicio">
+  <div class="col">
+    <div class="sh" style="width:150px;height:46px;background:var(--tq);left:-72px;top:40px"></div>
+    <div class="sh" style="width:64px;height:64px;background:var(--yel);right:-40px;top:0"></div>
+    <button class="hold" id="hold" aria-label="Deiv">
+      <svg class="ring" viewBox="0 0 150 150" aria-hidden="true"><circle id="pg" cx="75" cy="75" r="70"/></svg>
+      <canvas class="dst" data-c="#1F6BFF"></canvas>
+    </button>
+    <div class="tag mono">cumple de Deiv · 14 preguntas</div>
+    <div class="title" data-w="que tanto|me conoces?"></div>
+    <div class="deco" aria-hidden="true">
+      <div class="sh" style="width:58px;height:58px;background:var(--blue);left:8%;top:30px"></div>
+      <div class="sh" style="width:120px;height:40px;background:var(--red);left:34%;top:14px"></div>
+      <div class="sh" style="width:40px;height:40px;background:var(--yel);left:44%;top:66px"></div>
+      <div class="sh" style="width:40px;height:96px;background:var(--tq);right:6%;top:6px"></div>
+    </div>
+    <form id="form" class="field" novalidate>
+      <label for="nm" class="mono">tu nombre</label>
+      <input id="nm" maxlength="30" placeholder="Escribe tu nombre" autocomplete="off" enterkeyhint="go">
+      <div class="err" id="err" aria-live="polite"></div>
+      <button class="go" aria-label="Vamos"><span data-w="vamos"></span></button>
+    </form>
+    <div class="hi" id="hi" hidden></div>
+  </div>
+</section>
+
+<section id="juego" hidden>
+  <div class="col">
+    <canvas class="st" id="bolaQ" data-shape="bola" data-c="#FFD60A" style="width:200px;height:200px;right:-100px;bottom:-80px"></canvas>
+    <div id="q"></div>
+    <div class="wait" id="wait" hidden>
+      <canvas class="st" data-shape="palo" data-c="#1F6BFF" style="width:230px;height:74px;right:-80px;top:30px"></canvas>
+      <canvas class="st" data-shape="bola" data-c="#22D3B8" style="width:96px;height:96px;left:-40px;top:10px"></canvas>
+      <div class="w" data-w="espera"></div>
+      <p>Listo, respondiste las 14.</p>
+      <p class="mut">Ahora toca esperar a que todos terminen.</p>
+      <button class="rv" id="rv">Repasar mis respuestas</button>
+      <div class="up" aria-hidden="true"><div class="pal"></div><div class="pal" style="height:40px;background:var(--red)"></div><div class="pal" style="width:40px;height:40px;background:var(--paper)"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="resultado" hidden></section>
+
+<script src="glyphs.js"></script>
+<script>
+{
+// Preguntas: [pregunta, respuesta correcta, otras opciones]
+const Q=[
+ ["¿Cuál es mi comida rápida favorita?","Pizza",["Hamburguesa","Perro caliente","Tacos"]],
+ ["¿Cuál es mi género de películas favorito?","Ciencia ficción",["Romance","Musicales","Terror"]],
+ ["¿Cuál es mi género de series favorito?","Policiacas",["Ciencia ficción","Romance","Comedia"]],
+ ["¿Cuál es mi género de música favorito?","Alternativa",["Rap","Folklore","Salsa"]],
+ ["¿Cuál fue el primer apartamento en el que viví?","Cielos",["Aurora","Calatea","Punta del Este"]],
+ ["¿Cuál es mi color favorito?","Azul",["Negro","Blanco","Verde"]],
+ ["¿Cuál fue mi primer concierto?","Aterciopelados",["Cuarteto de Nos","Eladio Carrión","Kendrick Lamar"]],
+ ["¿En qué lugar vomité por primera vez?","Apto Aurora",["Apto Sam","La uni","Apto Punta del Este"]],
+ ["¿De qué rodilla me operaron?","Izquierda",["Derecha","De las dos","De ninguna"]],
+ ["¿Cuál fue el primer deporte que practiqué?","Fútbol",["Natación","Ciclismo","Voleibol"]],
+ ["¿Cuál es mi cerveza favorita?","3 Cordilleras Negra",["3 Cordilleras Rosé","Club Colombia Negra","Yo no tomo"]],
+ ["¿De dónde viene el nombre de mi perro, Cisco?","Flash",["Los Vengadores","Tecnología","Internet"]],
+ ["¿Qué profesor me hizo llorar más?","Jimmy",["Julián","Martincho","Hp Ferney"]],
+ ["¿Dónde canté en público por primera vez?","Técnica Vocal",["Coro","Banda del colegio","Una fiesta"]]
+];
+const N=Q.length,HOLD=5000,KEY='quiz-deiv-v1';
+const G=window.GLYPHS||{},M=window.MONO_D;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+
+// estado guardado en este teléfono
+if(location.hash==='#reiniciar'){try{localStorage.removeItem(KEY)}catch(_){}history.replaceState(null,'',location.pathname)}
+let S=null;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(_){}
+if(!S||!Array.isArray(S.ans)||S.ans.length!==N)S={name:'',i:0,ans:Array(N).fill(null),order:null,done:false,shown:false};
+if(!S.order){const r=rng(Date.now());S.order=Q.map(()=>{const a=[0,1,2,3];for(let k=3;k>0;k--){const j=Math.floor(r()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a})}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}};
+const opts=i=>{const[,ok,bad]=Q[i],all=[ok,...bad];return S.order[i].map(k=>all[k])};
+
+// letras del cuaderno
+function word(str,seed=7){
+  const r=rng(seed);let x=0,lo=0,hi=0;const parts=[];
+  for(const ch of str){
+    if(ch===' '){x+=230;continue}
+    const g=G[ch];if(!g)continue;
+    const sc=(g.k==='x'?450/g.h:1)*(1+(r()-.5)*.05);
+    const w=g.w*sc,h=g.h*sc,rot=(r()-.5)*2.8,dy=(r()-.5)*20,top=(g.k==='d'?-450:-h)+dy;
+    parts.push(`<g transform="translate(${x.toFixed(1)},${top.toFixed(1)}) rotate(${rot.toFixed(2)} ${(w/2).toFixed(1)} ${(h/2).toFixed(1)}) scale(${sc.toFixed(4)})">${g.s}</g>`);
+    lo=Math.min(lo,top);hi=Math.max(hi,top+h);x+=w+45;
+  }
+  const H=hi-lo+40;
+  return `<svg class="gw" viewBox="-20 ${(lo-20).toFixed(0)} ${(x-5).toFixed(0)} ${H.toFixed(0)}" style="--h:${(H/450).toFixed(3)}" fill="currentColor" role="img" aria-label="${esc(str)}">${parts.join('')}</svg>`;
+}
+const words=root=>root.querySelectorAll('[data-w]').forEach((el,i)=>{el.innerHTML=el.dataset.w.split('|').map((l,j)=>word(l,11+i*5+j)).join('')});
+
+// sombreado de puntos: luz arriba a la izquierda, base tenue al 22 %
+function stipple(cv){
+  const W=cv.clientWidth,H=cv.clientHeight;if(!W||!H||cv.dataset.ok)return;cv.dataset.ok=1;
+  const dpr=Math.min(devicePixelRatio||1,2);cv.width=W*dpr;cv.height=H*dpr;
+  const ctx=cv.getContext('2d'),col=cv.dataset.c,kind=cv.dataset.shape||'D',r=rng(W*7+H);
+  let p=new Path2D(),rule='nonzero';
+  if(kind==='bola')p.ellipse(W/2,H/2,W/2-2,H/2-2,0,0,Math.PI*2);
+  else if(kind==='palo')p.roundRect(2,2,W-4,H-4,Math.min(W,H)/2);
+  else{const s=Math.min(W/M.w,H/M.h);p.addPath(new Path2D(M.d),new DOMMatrix().translate((W-M.w*s)/2,(H-M.h*s)/2).scale(s).translate(0,750).scale(.1,-.1));rule='evenodd'}
+  ctx.scale(dpr,dpr);ctx.fillStyle=col;
+  ctx.globalAlpha=.22;ctx.fill(p,rule);ctx.globalAlpha=1;
+  const n=Math.round(W*H*(kind==='D'?1.6:.55));
+  for(let i=0;i<n;i++){
+    const x=r()*W,y=r()*H;
+    if(!ctx.isPointInPath(p,x*dpr,y*dpr,rule))continue;
+    if(r()>.04+.96*(x/W*.55+y/H*.45)**2.2)continue;
+    ctx.beginPath();ctx.arc(x,y,.7+r()*.6,0,Math.PI*2);ctx.fill();
+  }
+}
+const paint=()=>document.querySelectorAll('canvas.st,canvas.dst').forEach(stipple);
+
+// inicio
+function renderInicio(){
+  const on=!!S.name;
+  $('form').hidden=on;$('hi').hidden=!on;
+  if(on)$('hi').innerHTML=`Hola, ${esc(S.name)}.<small>${S.done?'Ya terminaste.':'Sigue bajando para responder.'}</small>`;
+}
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=$('nm').value.trim();
+  if(!v){$('err').textContent='Escribe tu nombre para empezar.';$('nm').focus();return}
+  S.name=v;save();renderInicio();showJuego(true);
+});
+
+// cuestionario
+function renderQ(){
+  const rev=S.rev!=null,i=rev?S.rev:S.i,cur=S.ans[i];
+  $('q').classList.toggle('rev',rev);
+  $('q').innerHTML=`<div class="prog">${Q.map((_,k)=>`<i class="${k===i?'now':S.ans[k]!=null?'on':''}"></i>`).join('')}</div>
+   <div class="mono">${rev?'repaso · ':''}pregunta ${i+1} de ${N}</div>
+   <h2 id="qt">${esc(Q[i][0])}</h2>
+   <div class="opts" role="group" aria-labelledby="qt">${opts(i).map((o,k)=>`<button class="opt" data-o="${esc(o)}" aria-pressed="${o===cur}"${rev?' tabindex="-1"':''}><span class="b">${'ABCD'[k]}</span>${esc(o)}</button>`).join('')}</div>`;
+  $('bk').disabled=i===0;
+  $('nx').disabled=!rev&&cur==null;
+  $('nx').textContent=i===N-1?(rev?'Listo':'Terminar'):'Siguiente';
+}
+function showJuego(scroll){
+  const j=$('juego');j.hidden=false;
+  const fin=S.done;j.classList.toggle('fin',fin);
+  const rev=fin&&S.rev!=null,quiz=!fin||rev;
+  $('q').hidden=!quiz;$('qfoot').hidden=!quiz;$('wait').hidden=quiz;$('bolaQ').hidden=fin;
+  if(quiz)renderQ();
+  paint();
+  if(scroll)j.scrollIntoView({behavior:'smooth'});
+}
+$('q').addEventListener('click',e=>{
+  const b=e.target.closest('.opt');if(!b||S.rev!=null)return;
+  S.ans[S.i]=b.dataset.o;save();
+  $('q').querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('nx').disabled=false;
+});
+function move(k){
+  if(S.rev!=null){
+    if(k>0&&S.rev===N-1)S.rev=null;else S.rev=Math.max(0,Math.min(N-1,S.rev+k));
+    save();showJuego(false);$('juego').scrollIntoView({behavior:'smooth'});return}
+  if(k>0&&S.ans[S.i]==null)return;
+  if(k>0&&S.i===N-1){S.done=true;save();renderInicio();showJuego(false);$('juego').scrollIntoView({behavior:'smooth'});return}
+  S.i=Math.max(0,Math.min(N-1,S.i+k));save();renderQ();
+  $('juego').scrollIntoView({behavior:'smooth'});
+}
+
+// resultado
+function renderRes(){
+  const ok=Q.filter((q,i)=>S.ans[i]===q[1]).length;
+  const msg=ok===N?'Me conoces mejor que yo.':ok>=10?'Eres de los de confianza.':ok>=6?'Vas bien, pero falta parche.':'¿Seguro que nos conocemos?';
+  const TREE='<svg class="k" viewBox="0 0 24 30" role="img" aria-label="Acierto"><rect x="10" y="22" width="4" height="7" rx="2" fill="#1E1E1C"/><polygon points="12,4 4,13 20,13" fill="#22D3B8" stroke="#22D3B8" stroke-width="3" stroke-linejoin="round"/><polygon points="12,9 2,21 22,21" fill="#22D3B8" stroke="#22D3B8" stroke-width="3" stroke-linejoin="round"/><circle cx="12" cy="3.2" r="2.8" fill="#FFD60A"/><circle cx="9" cy="17" r="1.4" fill="#FF3B2F"/><circle cx="15" cy="12.5" r="1.3" fill="#1F6BFF"/></svg>';
+  const BOLT='<svg class="k" viewBox="0 0 24 30" role="img" aria-label="Fallo"><polygon points="14,2 5,17 11,17 9,28 19,12 13,12" fill="#FF3B2F" stroke="#FF3B2F" stroke-width="2.5" stroke-linejoin="round"/></svg>';
+  const R=$('resultado');
+  R.innerHTML=`<div class="top"><div class="col"><div class="w" data-w="puntaje"></div>
+    <div class="score"><b>${ok}</b><span>de ${N}</span></div>
+    <p class="msg">${esc(S.name)}, ${msg.charAt(0).toLowerCase()+msg.slice(1)}</p></div></div>
+   <ul class="list">${Q.map(([q,c],i)=>{const a=S.ans[i],y=a===c;
+     return `<li>${y?TREE:BOLT}<div><q>${esc(q)}</q><small>${y?`Dijiste <b>${esc(a)}</b>`:`Dijiste ${esc(a??'nada')} · era <b>${esc(c)}</b>`}</small></div></li>`}).join('')}</ul>`;
+  words(R);R.hidden=false;
+}
+
+// mantener la D 5 segundos: solo funciona cuando ya terminó
+const pg=$('pg'),LEN=440;let t0=0,raf=0,timer=0;
+const ring=f=>pg.style.strokeDashoffset=LEN*(1-f);
+function tick(){if(!t0)return;ring(Math.min((performance.now()-t0)/HOLD,1));raf=requestAnimationFrame(tick)}
+function down(e){if(!S.done)return;e.preventDefault();try{$('hold').setPointerCapture(e.pointerId)}catch(_){}
+  up();t0=performance.now();raf=requestAnimationFrame(tick);timer=setTimeout(reveal,HOLD)}
+function up(){clearTimeout(timer);cancelAnimationFrame(raf);if(t0){t0=0;ring(0)}}
+function reveal(){
+  t0=0;cancelAnimationFrame(raf);ring(1);try{navigator.vibrate&&navigator.vibrate(120)}catch(_){}
+  S.shown=true;save();renderRes();
+  $('resultado').scrollIntoView({behavior:'smooth'});
+  setTimeout(()=>ring(0),900);
+}
+const hold=$('hold');
+hold.addEventListener('pointerdown',down);
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>hold.addEventListener(ev,up));
+hold.addEventListener('contextmenu',e=>e.preventDefault());
+
+// pie de navegación del cuestionario
+$('q').insertAdjacentHTML('afterend','<div class="foot" id="qfoot"><button class="bk" id="bk">Anterior</button><button class="nx" id="nx">Siguiente</button></div>');
+$('bk').addEventListener('click',()=>move(-1));
+$('rv').addEventListener('click',()=>{S.rev=0;save();showJuego(false);$('juego').scrollIntoView({behavior:'smooth'})});
+$('nx').addEventListener('click',()=>move(1));
+
+// arranque
+words(document);
+renderInicio();
+if(S.name)showJuego(false);
+if(S.shown)renderRes();
+paint();
+if(document.fonts)document.fonts.ready.then(paint);
+}
+</script>
+</body>
+</html>

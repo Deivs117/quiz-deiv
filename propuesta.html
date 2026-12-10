@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz de cumpleaños: propuesta visual</title>
+<meta name="claude:search" content="Propuesta visual para un cuestionario de cumpleaños en el teléfono. Muestra cuatro pantallas: inicio, pregunta, espera y resultado, con letras dibujadas a mano, formas de bola y palo y sombreado de puntos. Se puede mantener presionado el monograma para revelar el resultado. Parecido a un mockup de app o una guía de estilo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: juguetón, grande, simple; cercano y directo, sin emojis
+   IDEA: la bolsa de formas de Deiv convertida en app: bola, palo y la D con puntos
+   PICTURE: cuatro pantallas de teléfono, cada una con un fondo vivo de la paleta
+   COLOUR and TYPE: Papel, Tinta, Azul protagonista, Amarillo, Turquesa, Rojo; letras del cuaderno, Manrope y JetBrains Mono
+   LAYOUT: tira horizontal de pantallas, luego el sistema (color, letra, forma) */
+:root{color-scheme:light dark;--ink:#1E1E1C;--paper:#FBFBFB;--red:#FF3B2F;--blue:#1F6BFF;--yel:#FFD60A;--tq:#22D3B8;
+ --bg:light-dark(#FBFBFB,#1E1E1C);--fg:light-dark(#1E1E1C,#FBFBFB);--mut:light-dark(#5d5d58,#b4b4ad);--line:light-dark(#e4e4df,#3a3a36)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;letter-spacing:0}
+.gw{display:block;width:auto;height:calc(var(--h) * var(--xh,40px));max-width:100%}
+header.band{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:8px}
+header h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0;font-weight:800;text-wrap:balance}
+header p{margin:4px 0 0;color:var(--mut);max-width:62ch}
+.mark{width:56px;height:61px;color:var(--blue);flex:none}
+
+/* tira de pantallas */
+.rail{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px max(5vw,16px) 12px;scrollbar-width:thin}
+.slot{flex:none;width:min(340px,84vw);scroll-snap-align:center;display:grid;gap:12px;align-content:start}
+.slot figcaption{color:var(--mut)}
+.slot figcaption b{color:var(--fg);font-weight:700}
+figure{margin:0}
+.ph{position:relative;width:min(340px,84vw);height:700px;border-radius:40px;overflow:hidden;border:8px solid var(--ink);box-shadow:0 24px 50px -20px rgba(0,0,0,.45);isolation:isolate}
+.nav{display:flex;gap:10px;padding:0 max(5vw,16px)}
+.nav button,.btn{font:700 16px Manrope,sans-serif;min-height:44px;padding:0 22px;border-radius:999px;border:3px solid var(--fg);background:transparent;color:var(--fg);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+
+/* formas */
+.sh{position:absolute;border-radius:999px;z-index:-1}
+canvas.st{position:absolute;z-index:-1}
+
+/* pantalla inicio */
+.s1{background:var(--paper);color:var(--ink);display:flex;flex-direction:column;align-items:center;padding:22px 24px 26px;text-align:center}
+.hold{position:relative;width:170px;height:170px;flex:none;display:grid;place-items:center;border:0;background:none;padding:0;cursor:pointer;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:none}
+.hold canvas{width:124px;height:135px}
+.hold svg.ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:7;stroke-linecap:round}
+.ring .tr{stroke:transparent}.ring .pg{stroke:var(--blue);stroke-dasharray:440;stroke-dashoffset:440}
+.s1 .tag{margin:0 0 14px;color:#5d5d58}
+.s1 .title{--xh:25px;display:grid;gap:12px;justify-items:center}
+.deco{position:relative;width:100%;flex:1;min-height:90px;max-height:130px;margin-top:10px}.deco .sh{z-index:0}
+.field{width:100%;display:grid;gap:6px;text-align:left;margin:auto 0 14px}
+.field input{font:600 17px Manrope,sans-serif;min-height:52px;padding:0 20px;border-radius:999px;border:3px solid var(--ink);background:var(--paper);color:var(--ink)}
+.go{width:100%;min-height:60px;border:0;border-radius:999px;background:var(--blue);color:var(--paper);display:grid;place-items:center;cursor:pointer;--xh:22px}
+
+/* pantalla pregunta */
+.s2{background:var(--blue);color:var(--paper);padding:30px 22px 26px;display:flex;flex-direction:column}
+.prog{display:flex;gap:4px;margin-bottom:10px}
+.prog i{flex:1;height:14px;border-radius:999px;background:rgba(251,251,251,.28)}
+.prog i.on{background:var(--paper)}.prog i.now{background:var(--yel)}
+.s2 h2{font-size:27px;line-height:1.12;font-weight:800;margin:18px 0 22px;text-wrap:balance}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;min-height:58px;padding:6px 18px 6px 7px;border-radius:999px;border:0;background:var(--paper);color:var(--ink);font:700 17px Manrope,sans-serif;text-align:left;cursor:pointer}
+.opt .b{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:700 15px "JetBrains Mono",monospace}
+.opt.sel{background:var(--yel)}
+.opt.sel .b{background:var(--blue)}
+.s2 .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.s2 .note{color:rgba(251,251,251,.8);max-width:16ch}
+.nx{min-height:54px;padding:0 26px;border-radius:999px;border:0;background:var(--ink);color:var(--paper);font:800 17px Manrope,sans-serif;cursor:pointer}
+
+/* pantalla espera */
+.s3{background:var(--ink);color:var(--paper);padding:40px 26px 30px;display:flex;flex-direction:column;align-items:flex-start}
+.s3 .w{--xh:42px;margin:auto 0 22px}
+.s3 p{font-size:19px;line-height:1.4;margin:0 0 14px;font-weight:600;max-width:24ch}
+.s3 .mut{color:#b4b4ad;font-weight:500;font-size:16px}
+.up{display:flex;align-items:flex-end;gap:10px;margin-top:auto}
+.up .pal{width:18px;height:70px;border-radius:999px;background:var(--yel)}
+
+/* pantalla resultado */
+.s4{background:var(--paper);color:var(--ink);overflow-y:auto;overflow-x:hidden}
+.s4 .top{background:var(--tq);padding:30px 22px 22px;position:relative}
+.s4 .top .w{--xh:30px}
+.score{display:flex;align-items:baseline;gap:8px;margin-top:14px;font-weight:800}
+.score b{font-size:84px;line-height:.9}
+.score span{font-size:28px}
+.list{list-style:none;margin:0;padding:12px 18px 26px;display:grid}
+.list li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:12px 0;border-bottom:2px solid #e4e4df}
+.list .k{width:28px;height:35px;display:block;margin-top:-2px}
+.k path,.k polygon{stroke-linejoin:round;stroke-linecap:round}
+.list q{display:block;font-weight:700;quotes:none;line-height:1.3}
+.list small{display:block;color:#5d5d58;font-size:14px;margin-top:2px}
+.list small b{color:var(--ink)}
+
+/* sistema */
+.sys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:32px;border-top:2px solid var(--line)}
+.sys h3{font-size:22px;margin:0 0 12px;font-weight:800}
+.sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sw div{aspect-ratio:1.4;border-radius:18px;padding:10px;display:flex;align-items:flex-end;font:500 12px "JetBrains Mono",monospace}
+.abc{--xh:24px;display:flex;flex-wrap:wrap;gap:14px 16px;align-items:flex-end;color:var(--fg)}
+.sys p{color:var(--mut);margin:12px 0 0;max-width:60ch}
+.ty{display:grid;gap:8px}
+.ty .q{font-size:24px;font-weight:800;line-height:1.15}
+@media(max-width:600px){.ph{height:660px}.rail{gap:18px}}
+@media(prefers-reduced-motion:reduce){.rail{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band">
+  <svg class="mark" id="mark" viewBox="0 0 690 750" aria-hidden="true"></svg>
+  <div>
+    <h1>Así se vería el quiz de tu cumple</h1>
+    <p>Cuatro pantallas con tu paleta, tus letras del cuaderno y la D con puntos. Mantén presionada la D de la primera pantalla durante 5 segundos para ver cómo se revela el resultado.</p>
+  </div>
+</header>
+
+<div class="rail" id="rail">
+  <figure class="slot">
+    <div class="ph s1" id="s1">
+      <div class="sh" style="width:150px;height:46px;background:var(--tq);left:-50px;top:64px"></div>
+      <div class="sh" style="width:64px;height:64px;background:var(--yel);right:-18px;top:22px"></div>
+      <button class="hold" id="hold" aria-label="Deiv">
+        <svg class="ring" viewBox="0 0 150 150"><circle class="tr" cx="75" cy="75" r="70"/><circle class="pg" id="pg" cx="75" cy="75" r="70"/></svg>
+        <canvas class="dst" data-c="#1F6BFF" width="124" height="135"></canvas>
+      </button>
+      <div class="tag mono">cumple de Deiv · 14 preguntas</div>
+      <div class="title" data-w="que tanto|me conoces?"></div>
+      <div class="deco" aria-hidden="true">
+        <div class="sh" style="width:58px;height:58px;background:var(--blue);left:8%;top:30px"></div>
+        <div class="sh" style="width:120px;height:40px;background:var(--red);left:34%;top:14px"></div>
+        <div class="sh" style="width:40px;height:40px;background:var(--yel);left:44%;top:66px"></div>
+        <div class="sh" style="width:40px;height:96px;background:var(--tq);right:6%;top:6px"></div>
+      </div>
+      <label class="field"><span class="mono">tu nombre</span><input id="nm" placeholder="Escribe tu nombre" autocomplete="off"></label>
+      <button class="go" aria-label="Vamos"><span data-w="vamos"></span></button>
+    </div>
+    <figcaption class="mono"><b>Inicio.</b> La D de arriba es el botón secreto.</figcaption>
+  </figure>
+
+  <figure class="slot">
+    <div class="ph s2">
+      <canvas class="st" data-shape="bola" data-c="#FFD60A" style="width:200px;height:200px;right:-80px;bottom:-60px"></canvas>
+      <div class="prog" id="prog"></div>
+      <div class="mono">pregunta 5 de 14</div>
+      <h2>¿Cuál fue el primer apartamento en el que viví?</h2>
+      <div class="opts" id="opts"></div>
+      <div class="foot"><span class="mono note">Tu respuesta queda guardada. Nadie la ve todavía.</span><button class="nx">Siguiente</button></div>
+    </div>
+    <figcaption class="mono"><b>Pregunta.</b> Sin verde ni rojo: no se sabe si acertaste.</figcaption>
+  </figure>
+
+  <figure class="slot">
+    <div class="ph s3">
+      <canvas class="st" data-shape="palo" data-c="#1F6BFF" style="width:230px;height:74px;right:-60px;top:60px"></canvas>
+      <canvas class="st" data-shape="bola" data-c="#22D3B8" style="width:96px;height:96px;left:-26px;top:40px"></canvas>
+      <div class="w" data-w="espera"></div>
+      <p>Listo, respondiste las 14.</p>
+      <p class="mut">Ahora toca esperar a que todos terminen.</p>
+      <div class="up" aria-hidden="true"><div class="pal"></div><div class="pal" style="height:40px;background:var(--red)"></div><div class="pal" style="width:40px;height:40px;background:var(--paper)"></div></div>
+    </div>
+    <figcaption class="mono"><b>Espera.</b> No da pistas: tú dices qué hacer.</figcaption>
+  </figure>
+
+  <figure class="slot">
+    <div class="ph s4" id="s4">
+      <div class="top">
+        <div class="w" data-w="puntaje"></div>
+        <div class="score"><b>11</b><span>de 14</span></div>
+        <div class="mono" style="margin-top:6px">Laura (ejemplo) · eres de los de confianza</div>
+      </div>
+      <ul class="list" id="list"></ul>
+    </div>
+    <figcaption class="mono"><b>Resultado.</b> Aparece después de mantener la D.</figcaption>
+  </figure>
+</div>
+<div class="nav"><button id="prev" aria-label="Pantalla anterior">Anterior</button><button id="next" aria-label="Pantalla siguiente">Siguiente</button></div>
+
+<section class="band sys">
+  <div>
+    <h3>Color</h3>
+    <div class="sw">
+      <div style="background:var(--blue);color:#FBFBFB">Azul 1F6BFF</div>
+      <div style="background:var(--yel);color:#1E1E1C">Amarillo FFD60A</div>
+      <div style="background:var(--tq);color:#1E1E1C">Turquesa 22D3B8</div>
+      <div style="background:var(--red);color:#FBFBFB">Rojo FF3B2F</div>
+      <div style="background:#1E1E1C;color:#FBFBFB">Tinta 1E1E1C</div>
+      <div style="background:#FBFBFB;color:#1E1E1C;border:2px solid var(--line)">Papel FBFBFB</div>
+    </div>
+    <p>Cada pantalla tiene un fondo distinto para que se sienta el avance. Solo uso parejas que aprobaste en la matriz: nada de rojo sobre azul ni amarillo sobre turquesa.</p>
+  </div>
+  <div>
+    <h3>Letra</h3>
+    <div class="abc" id="abc"></div>
+    <p>Tus letras del cuaderno se usan solo en palabras cortas y grandes. Escogí frases que se escriben con las letras que ya tienes: todavía faltan la l, la ñ y los números del 3 al 9.</p>
+  </div>
+  <div class="ty">
+    <h3>Texto y datos</h3>
+    <div class="q">¿De dónde viene el nombre de mi perro, Cisco?</div>
+    <div class="mono">pregunta 12 de 14 · JetBrains Mono para etiquetas</div>
+    <p>Manrope para preguntas y respuestas, porque se lee bien en un teléfono. La mono queda para etiquetas y datos, como propone tu brief.</p>
+  </div>
+</section>
+
+<script src="glyphs.js"></script>
+<script>
+{
+const G=window.GLYPHS||{},M=window.MONO_D;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+
+// palabra con las letras del cuaderno: altura de x unificada e imperfección leve
+function word(str,seed=7){
+  const r=rng(seed);let x=0,lo=0,hi=0;const parts=[];
+  for(const ch of str){
+    if(ch===' '){x+=230;continue}
+    const g=G[ch];if(!g)continue;
+    let sc=(g.k==='x'?450/g.h:1)*(1+(r()-.5)*.05);
+    const w=g.w*sc,h=g.h*sc,rot=(r()-.5)*2.8,dy=(r()-.5)*20;
+    const top=(g.k==='d'?-450:-h)+dy;
+    parts.push(`<g transform="translate(${x.toFixed(1)},${top.toFixed(1)}) rotate(${rot.toFixed(2)} ${(w/2).toFixed(1)} ${(h/2).toFixed(1)}) scale(${sc.toFixed(4)})">${g.s}</g>`);
+    lo=Math.min(lo,top);hi=Math.max(hi,top+h);x+=w+45;
+  }
+  const H=hi-lo+40;
+  return `<svg class="gw" viewBox="-20 ${(lo-20).toFixed(0)} ${(x-5).toFixed(0)} ${H.toFixed(0)}" style="--h:${(H/450).toFixed(3)}" fill="currentColor" role="img" aria-label="${esc(str)}">${parts.join('')}</svg>`;
+}
+document.querySelectorAll('[data-w]').forEach((el,i)=>{el.innerHTML=el.dataset.w.split('|').map((l,j)=>word(l,11+i*5+j)).join('')});
+document.getElementById('abc').innerHTML=[...'abcdefghijkmnopqrstuvwxyz?!'].map((c,i)=>word(c,i+3)).join('');
+document.getElementById('mark').innerHTML=`<g transform="translate(0,750) scale(0.1,-0.1)"><path fill="currentColor" fill-rule="evenodd" d="${M.d}"/></g>`;
+
+// sombreado de puntos: luz arriba a la izquierda, base tenue al 22 %
+function stipple(cv){
+  const W=cv.clientWidth||+cv.width,H=cv.clientHeight||+cv.height,dpr=Math.min(devicePixelRatio||1,2);
+  cv.width=W*dpr;cv.height=H*dpr;
+  const ctx=cv.getContext('2d'),col=cv.dataset.c,kind=cv.dataset.shape||'D',r=rng(W*7+H);
+  let p=new Path2D(),rule='nonzero';
+  if(kind==='bola')p.ellipse(W/2,H/2,W/2-2,H/2-2,0,0,Math.PI*2);
+  else if(kind==='palo')p.roundRect(2,2,W-4,H-4,Math.min(W,H)/2);
+  else{const s=Math.min(W/M.w,H/M.h);p.addPath(new Path2D(M.d),new DOMMatrix().translate((W-M.w*s)/2,(H-M.h*s)/2).scale(s).translate(0,750).scale(.1,-.1));rule='evenodd'}
+  ctx.scale(dpr,dpr);
+  ctx.globalAlpha=.22;ctx.fillStyle=col;ctx.fill(p,rule);ctx.globalAlpha=1;
+  const n=Math.round(W*H*(kind==='D'?1.6:.55));
+  for(let i=0;i<n;i++){
+    const x=r()*W,y=r()*H;
+    if(!ctx.isPointInPath(p,x*dpr,y*dpr,rule))continue;
+    const u=x/W*.55+y/H*.45;
+    if(r()>.04+.96*u**2.2)continue;
+    ctx.beginPath();ctx.arc(x,y,.7+r()*.6,0,Math.PI*2);ctx.fill();
+  }
+}
+document.querySelectorAll('canvas.st,canvas.dst').forEach(stipple);
+
+// opciones y progreso de ejemplo
+const OPS=['Aurora','Cielos','Calatea','Punta del Este'];
+const opts=document.getElementById('opts');
+opts.innerHTML=OPS.map((o,i)=>`<button class="opt${i===1?' sel':''}"><span class="b">${'ABCD'[i]}</span>${esc(o)}</button>`).join('');
+opts.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;opts.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b))});
+document.getElementById('prog').innerHTML=Array.from({length:14},(_,i)=>`<i class="${i<4?'on':i===4?'now':''}"></i>`).join('');
+
+// acierto: arbolito de Navidad; fallo: relámpago
+const TREE='<svg class="k" viewBox="0 0 24 30" aria-label="Acierto" role="img"><rect x="10" y="22" width="4" height="7" rx="2" fill="#1E1E1C"/><polygon points="12,4 4,13 20,13" fill="#22D3B8" stroke="#22D3B8" stroke-width="3"/><polygon points="12,9 2,21 22,21" fill="#22D3B8" stroke="#22D3B8" stroke-width="3"/><circle cx="12" cy="3.2" r="2.8" fill="#FFD60A"/><circle cx="9" cy="17" r="1.4" fill="#FF3B2F"/><circle cx="15" cy="12.5" r="1.3" fill="#1F6BFF"/></svg>';
+const BOLT='<svg class="k" viewBox="0 0 24 30" aria-label="Fallo" role="img"><polygon points="14,2 5,17 11,17 9,28 19,12 13,12" fill="#FF3B2F" stroke="#FF3B2F" stroke-width="2.5"/></svg>';
+const RES=[['Comida rápida favorita','Pizza','Pizza'],['Primer apartamento','Aurora','Cielos'],['Color favorito','Azul','Azul'],['Primer concierto','Aterciopelados','Aterciopelados'],['Rodilla operada','Derecha','Izquierda'],['Cerveza favorita','3 Cordilleras Negra','3 Cordilleras Negra'],['El nombre de Cisco','Tecnología','Flash']];
+document.getElementById('list').innerHTML=RES.map(([q,a,ok])=>`<li>${a===ok?TREE:BOLT}<div><q>${esc(q)}</q><small>${a===ok?`Dijiste <b>${esc(a)}</b>`:`Dijiste ${esc(a)} · era <b>${esc(ok)}</b>`}</small></div></li>`).join('');
+
+// mantener la D 5 segundos
+const hold=document.getElementById('hold'),pg=document.getElementById('pg'),HOLD=5000,LEN=440;
+let t0=0,raf=0;
+const set=f=>pg.style.strokeDashoffset=LEN*(1-f);
+function tick(){const f=Math.min((performance.now()-t0)/HOLD,1);set(f);if(f<1)raf=requestAnimationFrame(tick);else done()}
+function start(e){e.preventDefault();cancelAnimationFrame(raf);t0=performance.now();raf=requestAnimationFrame(tick)}
+function stop(){if(!t0)return;cancelAnimationFrame(raf);t0=0;set(0)}
+function done(){t0=0;try{navigator.vibrate&&navigator.vibrate(80)}catch(_){}
+  document.getElementById('s4').closest('.slot').scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});setTimeout(()=>set(0),900)}
+hold.addEventListener('pointerdown',start);
+['pointerup','pointerleave','pointercancel'].forEach(ev=>hold.addEventListener(ev,stop));
+hold.addEventListener('contextmenu',e=>e.preventDefault());
+
+// navegación de la tira
+const rail=document.getElementById('rail'),slots=[...rail.querySelectorAll('.slot')];
+const cur=()=>{const c=rail.scrollLeft+rail.clientWidth/2;let b=0,d=1e9;slots.forEach((s,i)=>{const m=Math.abs(s.offsetLeft+s.offsetWidth/2-c);if(m<d){d=m;b=i}});return b};
+const go=k=>slots[Math.max(0,Math.min(slots.length-1,cur()+k))].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+document.getElementById('prev').addEventListener('click',()=>go(-1));
+document.getElementById('next').addEventListener('click',()=>go(1));
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+}
+</script>
+</body>
+</html>
